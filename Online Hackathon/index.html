@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Radar AI — Know Your Interview Readiness in 2 Minutes</title>
+  <meta name="description" content="AI-powered interview readiness assessment. Get scored on Resume, Technical Skills, Communication, Portfolio, and Confidence." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter','system-ui','sans-serif'], display: ['Poppins','system-ui','sans-serif'] },
+          colors: { neon: { blue:'#00D4FF', purple:'#7C3AED', pink:'#EC4899' }, dark: { 900:'#0A0A1A', 800:'#0F0F2E', 700:'#1A1A3E', 600:'#252550' } },
+        },
+      },
+    }
+  </script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/prop-types@15.8.1/prop-types.min.js"></script>
+  <script src="https://unpkg.com/recharts@2.12.7/umd/Recharts.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-dark-900 text-white antialiased overflow-x-hidden">
+  <div id="root">
+    <div id="app-loader" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0A0A1A;">
+      <div style="width:48px;height:48px;border:3px solid rgba(124,58,237,0.2);border-top-color:#7C3AED;border-radius:50%;animation:spin 0.8s linear infinite;margin-bottom:20px;"></div>
+      <div style="font-family:Poppins,sans-serif;font-size:1.25rem;font-weight:700;background:linear-gradient(135deg,#00D4FF,#7C3AED);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Interview Radar AI</div>
+      <div style="color:#64748B;font-size:0.875rem;margin-top:8px;">Loading experience...</div>
+      <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+      <div id="error-display" style="color: #ff4444; font-size: 0.875rem; margin-top: 16px; max-width: 80%; text-align: center; font-family: monospace;"></div>
+    </div>
+  </div>
+  <script>
+    window.onerror = function(msg, url, line, col, error) {
+      const errDiv = document.getElementById('error-display');
+      if (errDiv) {
+        errDiv.innerText += '\nError: ' + msg + ' at ' + url + ':' + line + ':' + col;
+      }
+      console.error(msg, url, line, col, error);
+    };
+    window.addEventListener('unhandledrejection', function(event) {
+      const errDiv = document.getElementById('error-display');
+      if (errDiv) {
+        errDiv.innerText += '\nPromise Rejection: ' + event.reason;
+      }
+    });
+  </script>
+  <script src="js/loader.js"></script>
+</body>
+</html>
